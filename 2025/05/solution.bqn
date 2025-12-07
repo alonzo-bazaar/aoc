@@ -41,12 +41,39 @@ Sol2 ← {
     +´ ¬˜´¨ dj
 }
 
+S2D ← {
+    # eternally confused at what the fuck did I do wrong
+    # I just thought "fuck it, let's see how the gods did it"
+    # so this is a (bad) reimplmenetation of the logic in
+    # dzaima's solution to see if I'm stupid or if the universe is
+
+    r‿i ← ParseFile 𝕩 
+    r ∧∘>↩
+    rs‿re ← <˘ ⍉r
+    re ↩ (⌈`re) ⌊ 1-˜(∞«rs)
+    +´ re¬¨rs
+}
+
+S2DR ← {
+    # same as S2D but I sort ranges by end
+    # basically massage dzaima's logic into what I was trying to do
+    # while trying to keep it with a right result
+    # so I can compare it to my logic by the end of it
+
+    r‿i ← ParseFile 𝕩
+    r {∧⌽˘>𝕩}↩
+    re‿rs ← <˘ ⍉r
+    rs ↩ (⌊`⌾⌽rs) ⌈ (0»(re+1))
+    +´ re¬¨rs
+}
+
+
 
 Sol2 "toyinput"
 Sol2 "input"
 
 r‿i ← ParseFile "input"
-r 10⌾(⊑∘⊑)↩
+# r 10⌾(⊑∘⊑)↩
 
 sr ← ∧⌾(1⊸⊑¨) r
 sr ⌊`⌾⌽⌾(⊑¨)↩
