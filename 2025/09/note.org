@@ -1,0 +1,44 @@
+for part 2
+same logic as part 1 but we must check that the rectangle fits in the loop
+to do wo we have to check both that
+- all corners of the rectangle are inside of the loop
+- no side of the rectangle is cut through by a side of the loop
+
+* all points are inside
+the two points in rectangle that are not our candiates must be inside the loop
+
+to check that they are we can cast a ray[fn::or half line or what's the term for it in english] fromt he point to the left and see how many times does it collide with the loop
+- if it collides an odd number of times it was in the loop
+- if it collides an even number of times it was outside of the loop
+  we'll only check collision with vertical edges 
+
+#+begin_quote
+ray to the left because a ray to the left can rather easily be represented as an edge going from that point to thatpoint with the x at 0
+so ~(0⌾⊑)⊸≍that_point~
+#+end_quote
+
+problem is the ray may also only collide with horizontal edges in the loop
+which is not even that an edge case here, since rectangles and all
+
+to make sure colliding with a horizontal edge counts the collisions will also check for the first endpoint of the segment
+not last endpoint tho, for otherwise the horizontal edge would be counted twice
+if points are stored one after the other in a cycle then depeindg on the ordering like this should not be a problem
+
+* no cuts through
+we must also check wether the loop cuts through any side of the rectangle, to do so:
+- we have corners a and c of the rectangle
+- derive corners b and d by ~b‿d ← <˘ ⌽⌾⊏⌾⍉  a≍c~[fn::swap the x coordinate between a and b whilst keeping the y coordinate intact]
+now, using the expression above
+- ab will be horizontal[fn::same y], ad will be vertical[fn::same x]
+- cd will be horizontal, cb will be vertical
+
+#+begin_quote
+corners are assumed stored as x-y pairs, so two corners of an edge sharing first (x) coordinate means edge goes on y, and is therefore vertical
+
+whilst sharing second (y) coordinate means the edge is horizontal
+#+end_quote
+
+Get all horizontal and vertical segments of the loop.
+Ensure no horizontal segment of the rectangle cuts a vertical segment of the loop and, that no vertical segment of the rectangle cuts horizontal segment of the loop
+
+Here cut will be defined as the two sides sharing a point that is not either extreme of the rectangle
