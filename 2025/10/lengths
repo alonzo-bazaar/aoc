@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+
+file="$1"
+lengths() {
+	local line
+	while read -r line; do
+		echo "${#line}"
+	done
+}
+
+max() {
+	sort | uniq | tail -n 1
+}
+
+echo "max circuit length is"
+cut -d ']' -f 1 "$file" | lengths | max
+
+echo "max button value is"
+cat "$1" | cut -d ' ' -f 2- | cut -d '{' -f 1 | tr '(,)' '  ' | xargs echo | tr ' ' '\n' | max
+
+echo "max joltage value is"
+cat "$1" | cut -d ' ' -f 2- | cut -d '{' -f 2 | tr '{,}' '  ' | xargs echo | tr ' ' '\n' | max

@@ -9,3 +9,6 @@ ownerproof
 
 # executables
 **/*.out
+
+# cider
+.nrepl*
