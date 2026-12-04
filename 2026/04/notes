@@ -1,0 +1,46 @@
+zero defined windows? ie: all `?` chars?
+one
+
+one defined window?
+length of that window (minux possible repetitions)
+as a special case of above: only one non-`?` char?
+one
+
+allora, intanto possiamo levare tutti i leading e i trailing `?` e non ci cambia niente, direi di levarli
+
+ad esempio
+parti da :   [??bcr???b?]
+strip    :   [  bcr???b ]
+solve    :   [  bcrbcrb ] <- sol = bcr
+unstrip  :   [crbcrbcrbc] <- sol = crb
+
+la lunghezza resta quella
+
+ora, post levati, avremo
+[a-z]+ (niente ?) => vedi quanto è ripetibile [a-z]+ e amen
+
+[a-z]+ ?+ (?|[a-z])* [a-z]+
+
+qua... che famo?
+possiamo provare a ripetere la finestra più lunga tra le presenti avanti e indietro, e in quel caso vediamo la lunghezza della finestra e basta
+
+oppure partiamo usando come baseline il numero di caratteri unici
+famo tutte le finestre di quella lunghezza
+se falliscono, tutte le finestre di quella (e +) lunghezza
+se falliscono, +1
+se falliscono, +1
+e così via
+(tenendo comunque le finestre utilizzanti solo le lettere uniche presenti)
+
+oppure
+avrei delle finestre particolarmente stronze per questo approccio
+
+tipo                      [ ovy???r? ]
+che strippato va a        [ ovy???r ]
+dove avremo come gap solo [ ??? ]
+in tal caso forse forse converrebbe invece che +1 fare +<len gap minimo>
+
+*potrei* fare expand out della longest prime subsequence della longest
+defined subsequence della finestra
+hmmm
+vediamo, e preghiamo (o bestemmiamo, dipende dal mood della giornata)
